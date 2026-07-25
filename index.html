@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Sơ đồ chỗ ngồi lớp học</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">QUẢN LÝ LỚP HỌC</p>
+      <h1>SƠ ĐỒ CHỖ NGỒI</h1>
+    </div>
+
+    <div class="top-actions">
+      <div class="zoom-controls" role="group" aria-label="Điều chỉnh kích thước sơ đồ">
+        <button class="zoom-btn" type="button" data-zoom-mode="large" title="Phóng lớn sơ đồ">
+          Zoom lớn
+        </button>
+        <button class="zoom-btn" type="button" data-zoom-mode="normal" title="Hiển thị trọn khoảng 5 dãy">
+          Bình thường
+        </button>
+        <button class="zoom-btn" type="button" data-zoom-mode="small" title="Thu nhỏ để xem toàn bộ lớp">
+          Thu nhỏ
+        </button>
+      </div>
+
+      <button class="btn btn-light" id="printBtn">In sơ đồ</button>
+      <button class="btn btn-light" id="exportBtn">Xuất dữ liệu</button>
+      <label class="btn btn-light file-button">
+        Nhập dữ liệu
+        <input id="importInput" type="file" accept=".json,application/json" />
+      </label>
+      <button class="btn btn-danger" id="resetBtn">Khôi phục ban đầu</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="summary" aria-label="Thống kê">
+      <article>
+        <span>Học viên</span>
+        <strong id="studentCount">0</strong>
+      </article>
+      <article>
+        <span>Tổng chỗ</span>
+        <strong>56</strong>
+      </article>
+      <article>
+        <span>Chỗ trống</span>
+        <strong id="emptyCount">0</strong>
+      </article>
+      <article>
+        <span>Đã có ảnh</span>
+        <strong id="photoCount">0</strong>
+      </article>
+    </section>
+
+    <section class="classroom">
+      <div class="room-grid">
+        <section class="zone">
+          <h2>Dãy bên trái</h2>
+          <div id="leftZone" class="rows"></div>
+        </section>
+
+        <div class="aisle">
+          <span>LỐI ĐI</span>
+        </div>
+
+        <section class="zone">
+          <h2>Dãy bên phải</h2>
+          <div id="rightZone" class="rows"></div>
+        </section>
+      </div>
+
+      <div class="screen">MÀN HÌNH</div>
+    </section>
+  </main>
+
+  <dialog id="editorDialog">
+    <form method="dialog" id="editorForm">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">CHỈNH SỬA HỌC VIÊN</p>
+          <h3 id="dialogSeatTitle">Chỗ ngồi</h3>
+        </div>
+        <button class="icon-btn" value="cancel" aria-label="Đóng">×</button>
+      </div>
+
+      <div class="editor-layout">
+        <div class="photo-editor">
+          <div class="photo-preview" id="photoPreview"></div>
+          <label class="btn btn-primary file-button full-width">
+            Chọn / thay ảnh
+            <input id="photoInput" type="file" accept="image/*" />
+          </label>
+          <button type="button" class="btn btn-muted full-width" id="removePhotoBtn">
+            Xóa ảnh
+          </button>
+          <p class="help">Ảnh được nén trước khi lưu trên trình duyệt.</p>
+        </div>
+
+        <div class="fields">
+          <label>
+            <span>Số thứ tự</span>
+            <input id="sttInput" type="number" min="1" max="999" placeholder="Nhập STT" />
+          </label>
+
+          <label>
+            <span>Họ và tên</span>
+            <input id="nameInput" type="text" maxlength="100" placeholder="Nhập họ tên" />
+          </label>
+
+          <label>
+            <span>Ghi chú</span>
+            <textarea id="noteInput" rows="4" maxlength="300" placeholder="Ghi chú thêm nếu cần"></textarea>
+          </label>
+
+          <div class="dialog-actions">
+            <button class="btn btn-muted" value="cancel">Hủy</button>
+            <button type="button" class="btn btn-primary" id="saveBtn">Lưu thay đổi</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
